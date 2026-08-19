@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="HabitFlow — a private, offline-first habit tracker.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>HabitFlow</title>
+</head>
+<body>
+  <div id="offlineBanner" class="offline-banner" hidden>Working offline — your data is stored on this device.</div>
+
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">PRIVATE • OFFLINE-FIRST</p>
+      <h1>HabitFlow</h1>
+    </div>
+    <button id="themeBtn" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">☼</button>
+  </header>
+
+  <main class="app-shell">
+    <section id="dashboardView" class="view active">
+      <div class="hero-card">
+        <div>
+          <p class="muted" id="todayLabel"></p>
+          <h2>Build your flow.</h2>
+          <p class="muted">Small actions, consistent progress.</p>
+        </div>
+        <button id="addHabitBtn" class="primary-btn">＋ Add habit</button>
+      </div>
+
+      <div class="stats-grid" id="stats"></div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TODAY</p>
+          <h2>Your habits</h2>
+        </div>
+        <span class="pill" id="completionPill">0%</span>
+      </div>
+
+      <div id="habitList" class="habit-list"></div>
+    </section>
+
+    <section id="insightsView" class="view">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">INSIGHTS</p>
+          <h2>30-day progress</h2>
+        </div>
+      </div>
+      <div class="card">
+        <div id="heatmap" class="heatmap" aria-label="30 day completion heatmap"></div>
+        <div class="legend"><span></span> Less <span></span><span></span><span></span><span></span> More</div>
+      </div>
+      <div id="insightSummary" class="stats-grid"></div>
+    </section>
+
+    <section id="settingsView" class="view">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DATA</p>
+          <h2>Settings</h2>
+        </div>
+      </div>
+      <div class="settings-card card">
+        <div class="setting-row">
+          <div><strong>Export data</strong><p class="muted">Save a JSON backup of your habits and logs.</p></div>
+          <button id="exportBtn" class="secondary-btn">Export</button>
+        </div>
+        <div class="setting-row">
+          <div><strong>Import data</strong><p class="muted">Restore a HabitFlow JSON backup.</p></div>
+          <label class="secondary-btn file-btn">Import<input id="importInput" type="file" accept="application/json,.json"></label>
+        </div>
+        <div class="setting-row">
+          <div><strong>Install app</strong><p class="muted">Install HabitFlow on your device when supported.</p></div>
+          <button id="installBtn" class="secondary-btn" disabled>Install</button>
+        </div>
+      </div>
+      <p class="privacy-note">🔒 No account. No analytics. Your habit data stays in this browser.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-btn active" data-view="dashboardView">⌂<span>Today</span></button>
+    <button class="nav-btn" data-view="insightsView">◌<span>Insights</span></button>
+    <button class="nav-btn" data-view="settingsView">⚙<span>Settings</span></button>
+  </nav>
+
+  <dialog id="habitDialog">
+    <form method="dialog" id="habitForm" class="modal">
+      <div class="modal-header">
+        <div><p class="eyebrow">NEW HABIT</p><h2 id="dialogTitle">Add a habit</h2></div>
+        <button type="button" id="closeDialog" class="icon-btn">×</button>
+      </div>
+      <input type="hidden" id="habitId">
+      <label>Name<input id="habitName" required maxlength="50" placeholder="e.g. Read for 20 minutes"></label>
+      <label>Description<input id="habitDescription" maxlength="120" placeholder="Optional"></label>
+      <label>Category<select id="habitCategory"><option>Health</option><option>Learning</option><option>Mindfulness</option><option>Fitness</option><option>Personal</option></select></label>
+      <label>Target frequency<select id="habitFrequency"><option value="daily">Every day</option><option value="3">3 days / week</option><option value="4">4 days / week</option><option value="5">5 days / week</option><option value="6">6 days / week</option></select></label>
+      <label>Color<input id="habitColor" type="color" value="#7c3aed"></label>
+      <div class="modal-actions"><button type="button" id="cancelDialog" class="secondary-btn">Cancel</button><button class="primary-btn">Save habit</button></div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# Secrets / environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+private/
+
+# Dependencies / build output
+node_modules/
+dist/
+build/
+.next/
+.vercel/
+.netlify/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local test/export data
+exports/
+*.local.json
+
+# Logs
+*.log
+npm-debug.log*
+private/*
+!private/README.md
